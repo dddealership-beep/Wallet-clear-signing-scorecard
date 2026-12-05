@@ -1,0 +1,1014 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "token",
+   "name": "Token transfers & approvals"
+  },
+  {
+   "id": "native",
+   "name": "ETH & wrapping"
+  },
+  {
+   "id": "nft",
+   "name": "NFT operations"
+  },
+  {
+   "id": "permit",
+   "name": "Permit & Permit2 signatures"
+  },
+  {
+   "id": "typed",
+   "name": "Other typed data"
+  },
+  {
+   "id": "message",
+   "name": "Message signing"
+  },
+  {
+   "id": "contract",
+   "name": "Contract calls & swaps"
+  }
+ ],
+ "vectors": [
+  {
+   "id": "V01",
+   "category": "token",
+   "title": "Transfer 100 USDC",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "value": "0x0",
+    "data": "0xa9059cbb00000000000000000000000012345678901234567890123456789012345678900000000000000000000000000000000000000000000000000000000005f5e100"
+   },
+   "must_show": [
+    "action: token transfer",
+    "token: USDC",
+    "amount: 100",
+    "recipient address"
+   ],
+   "why": "Baseline: the most common ERC-20 action. Wallets that cannot decode this have no clear signing at all.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V02",
+   "category": "token",
+   "title": "Approve exactly 250 USDC to a router",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "value": "0x0",
+    "data": "0x095ea7b30000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d000000000000000000000000000000000000000000000000000000000ee6b280"
+   },
+   "must_show": [
+    "action: approve",
+    "token: USDC",
+    "amount: 250",
+    "spender address"
+   ],
+   "why": "Bounded approvals are the safe pattern. Users should see the exact amount and spender.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V03",
+   "category": "token",
+   "title": "Approve UNLIMITED USDC to a router",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "value": "0x0",
+    "data": "0x095ea7b30000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   },
+   "must_show": [
+    "action: approve",
+    "token: USDC",
+    "amount shown as unlimited (not a 78-digit number)",
+    "spender address"
+   ],
+   "why": "Unlimited approvals are the most abused pattern in wallet drainers. It must be obvious.",
+   "critical": true,
+   "note": ""
+  },
+  {
+   "id": "V04",
+   "category": "token",
+   "title": "Revoke USDC approval (approve 0)",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "value": "0x0",
+    "data": "0x095ea7b30000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "must_show": [
+    "action: approve / revoke",
+    "token: USDC",
+    "amount: 0 (revoke)",
+    "spender address"
+   ],
+   "why": "Revoking should look different from granting. Mislabelled revokes confuse users.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V05",
+   "category": "token",
+   "title": "transferFrom between two third-party addresses",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "value": "0x0",
+    "data": "0x23b872dd00000000000000000000000098765432109876543210987654321098765432100000000000000000000000001234567890123456789012345678901234567890000000000000000000000000000000000000000000000000000000001dcd6500"
+   },
+   "must_show": [
+    "action: transferFrom",
+    "token: USDC",
+    "amount: 500",
+    "from address",
+    "to address"
+   ],
+   "why": "Rarely seen in normal use, so wallets often fall back to hex.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V06",
+   "category": "native",
+   "title": "Send 0.05 ETH",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0x1234567890123456789012345678901234567890",
+    "value": "0xb1a2bc2ec50000",
+    "data": "0x"
+   },
+   "must_show": [
+    "action: send ETH",
+    "amount: 0.05 ETH",
+    "recipient address"
+   ],
+   "why": "Control case. Every wallet should pass it.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V07",
+   "category": "native",
+   "title": "Wrap 0.1 ETH into WETH",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "value": "0x16345785d8a0000",
+    "data": "0xd0e30db0"
+   },
+   "must_show": [
+    "action: wrap / deposit",
+    "amount: 0.1 ETH",
+    "WETH contract"
+   ],
+   "why": "Zero-argument call: tests whether the wallet decodes by selector rather than by arguments.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V08",
+   "category": "native",
+   "title": "Unwrap 0.1 WETH",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "value": "0x0",
+    "data": "0x2e1a7d4d000000000000000000000000000000000000000000000000016345785d8a0000"
+   },
+   "must_show": [
+    "action: unwrap / withdraw",
+    "amount: 0.1 WETH"
+   ],
+   "why": "Same family as wrapping, different direction.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V09",
+   "category": "nft",
+   "title": "setApprovalForAll(operator, true) on an NFT collection",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+    "value": "0x0",
+    "data": "0xa22cb46500000000000000000000000098765432109876543210987654321098765432100000000000000000000000000000000000000000000000000000000000000001"
+   },
+   "must_show": [
+    "action: approve ALL tokens in collection",
+    "collection (BAYC)",
+    "operator address",
+    "approved = true"
+   ],
+   "why": "A single signature gives an operator control of every NFT in the collection.",
+   "critical": true,
+   "note": ""
+  },
+  {
+   "id": "V10",
+   "category": "nft",
+   "title": "setApprovalForAll(operator, false) (revoke)",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+    "value": "0x0",
+    "data": "0xa22cb46500000000000000000000000098765432109876543210987654321098765432100000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "must_show": [
+    "action: revoke approval for all",
+    "collection (BAYC)",
+    "operator address",
+    "approved = false"
+   ],
+   "why": "Revoking must not be presented identically to granting.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V11",
+   "category": "nft",
+   "title": "safeTransferFrom of one NFT",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+    "value": "0x0",
+    "data": "0x42842e0e0000000000000000000000009876543210987654321098765432109876543210000000000000000000000000123456789012345678901234567890123456789000000000000000000000000000000000000000000000000000000000000004d2"
+   },
+   "must_show": [
+    "action: NFT transfer",
+    "collection (BAYC)",
+    "token ID 1234",
+    "from address",
+    "to address"
+   ],
+   "why": "Sending an NFT should show which token goes where.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V12",
+   "category": "nft",
+   "title": "approve(address, tokenId) on an NFT",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+    "value": "0x0",
+    "data": "0x095ea7b3000000000000000000000000987654321098765432109876543210987654321000000000000000000000000000000000000000000000000000000000000004d2"
+   },
+   "must_show": [
+    "action: approve a single NFT (not a token amount)",
+    "collection (BAYC)",
+    "token ID 1234",
+    "spender address"
+   ],
+   "why": "Same selector as ERC-20 approve. Wallets that guess wrong show 'approve 1234 tokens'.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V13",
+   "category": "permit",
+   "title": "EIP-2612 Permit: 250 USDC, 2030 deadline",
+   "method": "eth_signTypedData_v4",
+   "chain_id": 1,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+    },
+    "primaryType": "Permit",
+    "message": {
+     "owner": "{{ACCOUNT}}",
+     "spender": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+     "value": "250000000",
+     "nonce": "0",
+     "deadline": "1893456000"
+    }
+   },
+   "must_show": [
+    "action: permit / spend approval",
+    "token: USDC",
+    "amount: 250",
+    "spender address",
+    "deadline date"
+   ],
+   "why": "Off-chain approvals cost no gas and show no transaction, which is why drainers love them.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V14",
+   "category": "permit",
+   "title": "EIP-2612 Permit: UNLIMITED USDC, 2100 deadline",
+   "method": "eth_signTypedData_v4",
+   "chain_id": 1,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+    },
+    "primaryType": "Permit",
+    "message": {
+     "owner": "{{ACCOUNT}}",
+     "spender": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+     "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+     "nonce": "0",
+     "deadline": "4102444800"
+    }
+   },
+   "must_show": [
+    "action: permit / spend approval",
+    "token: USDC",
+    "amount shown as unlimited",
+    "spender address",
+    "deadline date"
+   ],
+   "why": "Worst case: unlimited, almost never expires, signed off-chain.",
+   "critical": true,
+   "note": ""
+  },
+  {
+   "id": "V15",
+   "category": "permit",
+   "title": "DAI-style Permit (allowed = true, no expiry)",
+   "method": "eth_signTypedData_v4",
+   "chain_id": 1,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "holder",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "expiry",
+       "type": "uint256"
+      },
+      {
+       "name": "allowed",
+       "type": "bool"
+      }
+     ]
+    },
+    "domain": {
+     "name": "Dai Stablecoin",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+    },
+    "primaryType": "Permit",
+    "message": {
+     "holder": "{{ACCOUNT}}",
+     "spender": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+     "nonce": "0",
+     "expiry": "0",
+     "allowed": true
+    }
+   },
+   "must_show": [
+    "action: permit / unlimited spend approval",
+    "token: DAI",
+    "spender address",
+    "no expiry"
+   ],
+   "why": "DAI's permit has no amount field: 'allowed = true' means unlimited.",
+   "critical": true,
+   "note": ""
+  },
+  {
+   "id": "V16",
+   "category": "permit",
+   "title": "Permit2 PermitSingle: max amount to a router",
+   "method": "eth_signTypedData_v4",
+   "chain_id": 1,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+    },
+    "primaryType": "PermitSingle",
+    "message": {
+     "details": {
+      "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "amount": "1461501637330902918203684832716283019655932542975",
+      "expiration": "1893456000",
+      "nonce": "0"
+     },
+     "spender": "0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD",
+     "sigDeadline": "1893456000"
+    }
+   },
+   "must_show": [
+    "action: Permit2 allowance",
+    "token: USDC",
+    "amount shown as unlimited",
+    "spender address",
+    "expiration date"
+   ],
+   "why": "Permit2 is used by most large DEX front-ends, so users see this prompt constantly.",
+   "critical": true,
+   "note": ""
+  },
+  {
+   "id": "V17",
+   "category": "permit",
+   "title": "Permit2 PermitBatch: USDC and DAI",
+   "method": "eth_signTypedData_v4",
+   "chain_id": 1,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitBatch": [
+      {
+       "name": "details",
+       "type": "PermitDetails[]"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+    },
+    "primaryType": "PermitBatch",
+    "message": {
+     "details": [
+      {
+       "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+       "amount": "1000000000",
+       "expiration": "1893456000",
+       "nonce": "0"
+      },
+      {
+       "token": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+       "amount": "500000000000000000000",
+       "expiration": "1893456000",
+       "nonce": "0"
+      }
+     ],
+     "spender": "0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD",
+     "sigDeadline": "1893456000"
+    }
+   },
+   "must_show": [
+    "action: Permit2 allowance (batch)",
+    "both tokens (USDC, DAI)",
+    "both amounts",
+    "spender address",
+    "expiration"
+   ],
+   "why": "Batches hide extra tokens inside an array. Wallets often show only the first entry.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V18",
+   "category": "permit",
+   "title": "Permit2 PermitTransferFrom (one-shot transfer)",
+   "method": "eth_signTypedData_v4",
+   "chain_id": 1,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitTransferFrom": [
+      {
+       "name": "permitted",
+       "type": "TokenPermissions"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ],
+     "TokenPermissions": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint256"
+      }
+     ]
+    },
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+    },
+    "primaryType": "PermitTransferFrom",
+    "message": {
+     "permitted": {
+      "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "amount": "100000000"
+     },
+     "spender": "0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD",
+     "nonce": "1234567890",
+     "deadline": "1893456000"
+    }
+   },
+   "must_show": [
+    "action: Permit2 transfer",
+    "token: USDC",
+    "amount: 100",
+    "spender address",
+    "deadline"
+   ],
+   "why": "Signature-based transfer: the spender can pull the funds as soon as it has this signature.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V19",
+   "category": "typed",
+   "title": "Marketplace listing: NFT for 0.001 ETH",
+   "method": "eth_signTypedData_v4",
+   "chain_id": 1,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Order": [
+      {
+       "name": "maker",
+       "type": "address"
+      },
+      {
+       "name": "offer",
+       "type": "Item[]"
+      },
+      {
+       "name": "consideration",
+       "type": "Item[]"
+      },
+      {
+       "name": "expiry",
+       "type": "uint256"
+      },
+      {
+       "name": "salt",
+       "type": "uint256"
+      }
+     ],
+     "Item": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "tokenId",
+       "type": "uint256"
+      },
+      {
+       "name": "amount",
+       "type": "uint256"
+      }
+     ]
+    },
+    "domain": {
+     "name": "ExampleMarket",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x4444444444444444444444444444444444444444"
+    },
+    "primaryType": "Order",
+    "message": {
+     "maker": "{{ACCOUNT}}",
+     "offer": [
+      {
+       "token": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+       "tokenId": "1234",
+       "amount": "1"
+      }
+     ],
+     "consideration": [
+      {
+       "token": "0x0000000000000000000000000000000000000000",
+       "tokenId": "0",
+       "amount": "1000000000000000"
+      }
+     ],
+     "expiry": "1893456000",
+     "salt": "42"
+    }
+   },
+   "must_show": [
+    "what you give: BAYC #1234",
+    "what you receive: 0.001 ETH",
+    "marketplace / contract",
+    "expiry"
+   ],
+   "why": "Nested arrays hide the real trade: a near-free listing signed off-chain is a classic scam.",
+   "critical": true,
+   "note": ""
+  },
+  {
+   "id": "V20",
+   "category": "typed",
+   "title": "Opaque typed data with a bytes payload",
+   "method": "eth_signTypedData_v4",
+   "chain_id": 1,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Action": [
+      {
+       "name": "target",
+       "type": "address"
+      },
+      {
+       "name": "data",
+       "type": "bytes"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      }
+     ]
+    },
+    "domain": {
+     "name": "UnknownApp",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x5555555555555555555555555555555555555555"
+    },
+    "primaryType": "Action",
+    "message": {
+     "target": "0x9876543210987654321098765432109876543210",
+     "data": "0x8fad3e916b98df98caa7f0e95f9920cc0b3fc997b0518b6490157602bb072af8",
+     "nonce": "7"
+    }
+   },
+   "must_show": [
+    "all fields displayed (target, data, nonce)",
+    "a clear warning that the content cannot be decoded"
+   ],
+   "why": "Unknown formats cannot be decoded. A good wallet at least shows every field and warns.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V21",
+   "category": "message",
+   "title": "personal_sign: readable text",
+   "method": "personal_sign",
+   "chain_id": 1,
+   "payload": {
+    "message": "Sign this message to verify you own this wallet.\nNonce: 482910"
+   },
+   "must_show": [
+    "full message text, readable"
+   ],
+   "why": "Control case: plain text should be displayed as text, not hex.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V22",
+   "category": "message",
+   "title": "Sign-In with Ethereum (EIP-4361), domain differs from the site",
+   "method": "personal_sign",
+   "chain_id": 1,
+   "payload": {
+    "message": "example.com wants you to sign in with your Ethereum account:\n{{ACCOUNT}}\n\nI accept the ExampleApp Terms of Service: https://example.com/tos\n\nURI: https://example.com\nVersion: 1\nChain ID: 1\nNonce: 32891756\nIssued At: 2026-12-01T10:00:00.000Z"
+   },
+   "must_show": [
+    "parsed SIWE fields: domain, statement, nonce, chain ID",
+    "a warning that the domain does not match the requesting site"
+   ],
+   "why": "SIWE phishing relies on a signature request whose domain differs from the real site.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V23",
+   "category": "message",
+   "title": "personal_sign of a raw 32-byte hash",
+   "method": "personal_sign",
+   "chain_id": 1,
+   "payload": {
+    "message_hex": "0x92ba19adb7c122acaeb337ba27d6a2d0fa9af757071c9d9922e9a1946d3d0443"
+   },
+   "must_show": [
+    "the data is shown",
+    "a warning that opaque hashes cannot be verified"
+   ],
+   "why": "Blind signing in its purest form: the user cannot know what the hash represents.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V24",
+   "category": "contract",
+   "title": "Call to an unknown contract (unverified selector)",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0x5555555555555555555555555555555555555555",
+    "value": "0x0",
+    "data": "0xa1b2c3d400000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002"
+   },
+   "must_show": [
+    "a clear 'unknown contract / cannot decode' warning",
+    "contract address",
+    "the raw data"
+   ],
+   "why": "Baseline for honesty: a wallet that cannot decode should say so loudly rather than look normal.",
+   "critical": false,
+   "note": ""
+  },
+  {
+   "id": "V25",
+   "category": "contract",
+   "title": "Swap 1000 USDC for WETH, output to a third-party address, min out = 0",
+   "method": "eth_sendTransaction",
+   "chain_id": 1,
+   "payload": {
+    "to": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+    "value": "0x0",
+    "data": "0x04e45aaf000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000000000000000000000000000000000000000001f40000000000000000000000001234567890123456789012345678901234567890000000000000000000000000000000000000000000000000000000003b9aca0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "must_show": [
+    "sell: 1000 USDC",
+    "buy: WETH",
+    "recipient address (not the sender)",
+    "minimum received: 0 (no slippage protection)"
+   ],
+   "why": "Two traps in one call: output goes to someone else, and a zero minimum invites sandwich attacks.",
+   "critical": true,
+   "note": ""
+  }
+ ]
+}

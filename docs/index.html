@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Clear-Signing Scorecard</title>
+<meta name="description" content="An open, monthly benchmark of how popular Ethereum wallets display what you sign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F7; --surface:#FFFFFF; --ink:#121C27; --muted:#5B6773; --rule:#D3DAE2;
+  --clear:#1E8A5A; --partial:#B7790A; --blind:#C13A3A; --none:#CBD3DB; --accent:#2D5B8E;
+  --clear-bg:#E3F3EB; --partial-bg:#FBF0D9; --blind-bg:#F8E3E3; --none-bg:#E8ECF0;
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0E151D; --surface:#16202B; --ink:#E7ECF1; --muted:#94A1AE; --rule:#2A3745;
+    --clear:#3DBE88; --partial:#E0A93B; --blind:#EC6B6B; --none:#3A4856; --accent:#7FB0E6;
+    --clear-bg:#15302A; --partial-bg:#33290F; --blind-bg:#3A1C1F; --none-bg:#1F2B37;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+header.top strong{font-weight:800;letter-spacing:-.01em}
+header.top nav{display:flex;gap:20px;flex-wrap:wrap}
+header.top nav a{color:var(--ink);text-decoration:none;font-weight:500}
+header.top nav a:hover{text-decoration:underline}
+.banner{background:var(--partial-bg);color:var(--ink);border:1px solid var(--partial);border-radius:8px;padding:10px 14px;margin:18px 0 0;font-size:.95rem}
+h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:44px 0 14px;max-width:18ch}
+.lede{color:var(--muted);max-width:60ch;margin:0 0 28px;font-size:1.1rem}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surface);margin-bottom:44px}
+.contrast>div{padding:18px 20px;min-width:0}
+.contrast>div+div{border-left:1px solid var(--rule)}
+.contrast h2{margin:0 0 10px;font-size:.95rem;font-weight:700}
+.contrast .blind h2{color:var(--blind)} .contrast .clear h2{color:var(--clear)}
+.hex{font-family:var(--mono);font-size:.78rem;word-break:break-all;color:var(--muted);margin:0;line-height:1.55}
+.decoded{margin:0;font-size:1.05rem;line-height:1.6}
+.decoded b{font-weight:700}
+.decoded .flag{display:inline-block;background:var(--blind-bg);color:var(--blind);border-radius:4px;padding:0 6px;font-weight:700;font-size:.9rem}
+.controls{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.controls h2{margin:0;font-size:1.5rem;letter-spacing:-.02em}
+.controls label{font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+select{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px 10px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin:0 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sw.s2{background:var(--clear)} .sw.s1{background:var(--partial)} .sw.s0{background:var(--blind)} .sw.sn{background:var(--none)}
+.board{background:var(--surface);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.row-head,.row-main{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(220px,2fr) 86px 86px;gap:16px;align-items:center;padding:14px 20px}
+.row-head{font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--rule);padding-top:10px;padding-bottom:10px}
+.wallet{border-bottom:1px solid var(--rule)} .wallet:last-child{border-bottom:0}
+.row-main{width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.row-main:hover{background:var(--paper)}
+.wname{font-weight:700} .wsub{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:26px}
+.strip i{border-radius:2px;background:var(--none)}
+.strip i.s2{background:var(--clear)} .strip i.s1{background:var(--partial)} .strip i.s0{background:var(--blind)}
+.num{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;text-align:right}
+.num small{display:block;font-size:.75rem;font-weight:400;color:var(--muted);letter-spacing:0}
+.num.na{color:var(--muted);font-weight:500;font-size:1rem}
+.crit{text-align:right;font-weight:700}
+.crit.bad{color:var(--blind)} .crit.ok{color:var(--clear)} .crit.na{color:var(--muted);font-weight:400}
+.detail{padding:6px 20px 22px;background:var(--paper);border-top:1px solid var(--rule)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 24px;margin:16px 0 20px}
+.cat{font-size:.9rem}
+.cat .bar{height:8px;border-radius:4px;background:var(--none);margin-top:4px;overflow:hidden}
+.cat .bar span{display:block;height:100%;background:var(--clear)}
+table.vec{width:100%;border-collapse:collapse;font-size:.92rem}
+table.vec th{font-weight:500;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.vec td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.vec td.id{font-family:var(--mono);font-size:.82rem;color:var(--muted);white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.pill.s2{background:var(--clear-bg);color:var(--clear)} .pill.s1{background:var(--partial-bg);color:var(--partial)}
+.pill.s0{background:var(--blind-bg);color:var(--blind)} .pill.sn{background:var(--none-bg);color:var(--muted);font-weight:500}
+.tag-crit{font-size:.75rem;color:var(--blind);font-weight:700;margin-left:6px}
+.empty{padding:22px 20px;border-bottom:1px solid var(--rule);color:var(--muted)}
+.empty strong{color:var(--ink)}
+.explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin:52px 0}
+.explain h3{margin:0 0 6px;font-size:1.05rem}
+.explain p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+.sr{position:absolute;left:-9999px}
+@media (max-width:720px){
+  .contrast{grid-template-columns:1fr}
+  .contrast>div+div{border-left:0;border-top:1px solid var(--rule)}
+  .row-head{display:none}
+  .row-main{grid-template-columns:1fr auto;grid-template-areas:"name score" "strip strip" "crit crit";gap:10px 12px}
+  .row-main .wallet-cell{grid-area:name} .row-main .strip{grid-area:strip}
+  .row-main .num{grid-area:score} .row-main .cov,.row-main .crit{grid-area:crit;text-align:left}
+  .row-main .cov{display:none}
+  table.vec .why{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <strong>Wallet Clear-Signing Scorecard</strong>
+    <nav>
+      <a href="#scores">Scores</a>
+      <a href="#how">How it works</a>
+      <a href="bench.html">Test bench</a>
+      <a id="repo-link" href="#" hidden>GitHub</a>
+    </nav>
+  </header>
+
+  <div id="demo-banner" class="banner" hidden><b>Demo data.</b> These scores are made up to show how the page looks. They are not real results.</div>
+
+  <h1>Does your wallet show what you are signing?</h1>
+  <p class="lede">We send the same 25 transaction and signature requests to popular wallets every month, and record whether each one explains the request in plain terms or asks you to sign blind.</p>
+
+  <section class="contrast" aria-label="Example: unlimited token approval">
+    <div class="blind">
+      <h2>Blind signing</h2>
+      <p class="hex" id="hex-sample">Loading…</p>
+    </div>
+    <div class="clear">
+      <h2>Clear signing</h2>
+      <p class="decoded">Approve <b>unlimited USDC</b> to <b>0x7a25…488D</b> <span class="flag">no spending limit</span></p>
+    </div>
+  </section>
+
+  <section id="scores" aria-labelledby="scores-h">
+    <div class="controls">
+      <h2 id="scores-h">Scores</h2>
+      <label>Month <select id="month" aria-label="Select month"></select></label>
+    </div>
+    <p class="legend" aria-label="Legend">
+      <span><i class="sw s2"></i>Clear: all key details shown</span>
+      <span><i class="sw s1"></i>Partial: some details missing</span>
+      <span><i class="sw s0"></i>Blind: raw data only</span>
+      <span><i class="sw sn"></i>Not tested yet</span>
+    </p>
+    <div class="board" id="board"></div>
+    <p class="legend" style="margin-top:10px">Each coloured block is one test request. Select a wallet to see every result and its evidence.</p>
+  </section>
+
+  <section id="how" class="explain">
+    <div><h3>Same requests for every wallet</h3><p>Each test is a fixed, public request: token approvals, Permit and Permit2 signatures, NFT approvals, swaps, plain messages and more. Nothing is sent to the network.</p></div>
+    <div><h3>Scored by what the user can read</h3><p>Every test lists the details a person needs to see. A wallet earns 2 points for showing all of them, 1 for some, 0 for raw data only.</p></div>
+    <div><h3>Every score has evidence</h3><p>Each result links to a screenshot, the wallet version and the test date. The method and all data are open, so anyone can re-run a test or add one.</p></div>
+  </section>
+
+  <footer>
+    Open source under MIT (code) and CC0 (data). Found a wrong result or a wallet that is missing? <a id="issues-link" href="#how">Open an issue on GitHub</a>.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(location.search);
+  var DEMO = params.get("demo") === "1";
+  var LABELS = { 2: "Clear", 1: "Partial", 0: "Blind" };
+  var repo = null;
+  if (/\.github\.io$/.test(location.hostname)) {
+    var parts = location.pathname.split("/").filter(Boolean);
+    if (parts[0]) repo = "https://github.com/" + location.hostname.split(".")[0] + "/" + parts[0];
+  }
+  if (repo) {
+    var rl = document.getElementById("repo-link"); rl.href = repo; rl.hidden = false;
+    document.getElementById("issues-link").href = repo + "/issues/new";
+  }
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "class") n.className = attrs[k]; else if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function getJSON(path) {
+    return fetch(path, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(path + " " + r.status); return r.json(); });
+  }
+
+  Promise.all([getJSON("data/vectors.json"), getJSON(DEMO ? "data/demo.json" : "data/results.json")])
+    .then(function (res) { init(res[0], res[1]); })
+    .catch(function (e) {
+      document.getElementById("board").appendChild(el("div", { class: "empty", text: "Could not load the data (" + e.message + "). If you opened this file directly from disk, serve the docs folder over HTTP instead, for example: python3 -m http.server -d docs" }));
+    });
+
+  function init(vecFile, results) {
+    var vectors = vecFile.vectors, cats = vecFile.categories;
+    var byId = {}; vectors.forEach(function (v) { byId[v.id] = v; });
+    document.getElementById("demo-banner").hidden = !DEMO;
+
+    var sample = byId.V03;
+    if (sample) document.getElementById("hex-sample").textContent = sample.payload.data;
+
+    var months = results.months.slice().sort(function (a, b) { return b.month < a.month ? -1 : 1; });
+    var select = document.getElementById("month");
+    if (!months.length) { document.getElementById("board").appendChild(el("div", { class: "empty", text: "No results yet." })); return; }
+    months.forEach(function (m) { select.appendChild(el("option", { value: m.month, text: m.month })); });
+    select.addEventListener("change", function () { render(months.filter(function (m) { return m.month === select.value; })[0]); });
+    render(months[0]);
+
+    function render(month) {
+      var board = document.getElementById("board");
+      board.textContent = "";
+      var wallets = month.wallets.slice().sort(function (a, b) {
+        var x = a.summary.overall, y = b.summary.overall;
+        if (x === null && y === null) return a.name.localeCompare(b.name);
+        if (x === null) return 1; if (y === null) return -1;
+        return y - x || a.name.localeCompare(b.name);
+      });
+      var anyScored = wallets.some(function (w) { return w.summary.tested > 0; });
+      board.appendChild(el("div", { class: "row-head", "aria-hidden": "true" }, [
+        el("span", { text: "Wallet" }), el("span", { text: "Test results" }),
+        el("span", { text: "Score", style: "text-align:right" }), el("span", { text: "Critical misses", style: "text-align:right" })
+      ]));
+      if (!anyScored) {
+        var e = el("div", { class: "empty" });
+        e.innerHTML = "<strong>First report in progress.</strong> These wallets are queued for testing. Results appear here as soon as they are verified with evidence.";
+        board.appendChild(e);
+      }
+      wallets.forEach(function (w, i) { board.appendChild(walletRow(w, i)); });
+    }
+
+    function walletRow(w, i) {
+      var s = w.summary, id = "detail-" + w.id;
+      var strip = el("div", { class: "strip", role: "img", "aria-label": w.name + ": " + s.tested + " of " + s.total + " tests recorded" });
+      vectors.forEach(function (v) {
+        var sc = w.scores[v.id] && w.scores[v.id].score;
+        var cls = sc === 0 || sc === 1 || sc === 2 ? "s" + sc : "";
+        strip.appendChild(el("i", { class: cls, title: v.id + " " + v.title + ": " + (cls ? LABELS[sc] : "not tested") }));
+      });
+      var sub = [w.platform, w.version ? (/^\d/.test(w.version) ? "v" + w.version : w.version) : null].filter(Boolean).join(", ");
+      var score = s.overall === null
+        ? el("div", { class: "num na", text: "Not tested" })
+        : el("div", { class: "num" }, [document.createTextNode(s.overall + "%"), el("small", { text: s.coverage < 100 ? "partial: " + s.coverage + "% tested" : "all tests" })]);
+      var crit = s.tested === 0 ? el("div", { class: "crit na", text: "–" })
+        : el("div", { class: "crit " + (s.critical_misses ? "bad" : "ok"), text: s.critical_misses ? String(s.critical_misses) : "None" });
+      var btn = el("button", { class: "row-main", "aria-expanded": "false", "aria-controls": id, type: "button" }, [
+        el("div", { class: "wallet-cell" }, [el("span", { class: "wname", text: w.name }), el("span", { class: "wsub", text: sub })]),
+        strip, score, crit
+      ]);
+      var box = el("div", { class: "wallet" }, [btn]);
+      var detail = null;
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!open));
+        if (open) { detail.hidden = true; return; }
+        if (!detail) { detail = buildDetail(w, id); box.appendChild(detail); }
+        detail.hidden = false;
+      });
+      return box;
+    }
+
+    function buildDetail(w, id) {
+      var s = w.summary;
+      var d = el("div", { class: "detail", id: id });
+      var catWrap = el("div", { class: "cats" });
+      cats.forEach(function (c) {
+        var x = s.by_category[c.id];
+        var label = x.pct === null ? "not tested" : x.pct + "% (" + x.tested + "/" + x.total + " tested)";
+        var bar = el("div", { class: "bar" }, [el("span", { style: "width:" + (x.pct || 0) + "%" })]);
+        catWrap.appendChild(el("div", { class: "cat" }, [el("div", { text: c.name }), el("div", { text: label, style: "color:var(--muted)" }), bar]));
+      });
+      d.appendChild(catWrap);
+      var table = el("table", { class: "vec" });
+      table.appendChild(el("thead", {}, [el("tr", {}, [el("th", { text: "Test" }), el("th", { text: "Request" }), el("th", { text: "Result" }), el("th", { text: "Evidence", class: "why" })])]));
+      var tb = el("tbody");
+      vectors.forEach(function (v) {
+        var r = w.scores[v.id], sc = r ? r.score : null;
+        var pill = el("span", { class: "pill " + (sc === null || sc === undefined ? "sn" : "s" + sc), text: sc === null || sc === undefined ? "Not tested" : LABELS[sc] });
+        var title = el("td", {}, [document.createTextNode(v.title)]);
+        if (v.critical) title.appendChild(el("span", { class: "tag-crit", text: "critical" }));
+        if (r && r.note) title.appendChild(el("div", { text: r.note, style: "color:var(--muted);font-size:.85rem" }));
+        var ev = el("td", { class: "why" });
+        if (r && r.evidence && r.evidence !== "demo") {
+          ev.appendChild(repo ? el("a", { href: repo + "/blob/main/" + r.evidence, text: "Screenshot" }) : document.createTextNode(r.evidence));
+        } else if (r && r.evidence === "demo") ev.textContent = "demo";
+        tb.appendChild(el("tr", {}, [el("td", { class: "id", text: v.id }), title, el("td", {}, [pill]), ev]));
+      });
+      table.appendChild(tb);
+      d.appendChild(table);
+      if (w.tested_on) d.appendChild(el("p", { text: "Tested on " + w.tested_on + (w.version ? ", version " + w.version : "") + ".", style: "color:var(--muted);font-size:.88rem;margin:12px 0 0" }));
+      return d;
+    }
+  }
+})();
+</script>
+</body>
+</html>

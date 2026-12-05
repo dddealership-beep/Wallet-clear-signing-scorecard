@@ -1,0 +1,1481 @@
+{
+ "vector_count": 25,
+ "months": [
+  {
+   "month": "2026-12",
+   "demo": true,
+   "wallets": [
+    {
+     "id": "metamask",
+     "name": "MetaMask",
+     "platform": "Browser extension / mobile",
+     "version": "demo",
+     "tested_on": "2026-12-01",
+     "scores": {
+      "V01": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V02": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V03": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V04": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V05": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V06": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V07": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V08": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V09": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V10": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V11": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V12": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V13": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V14": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V15": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V16": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V17": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V18": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V19": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V20": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V21": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V22": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V23": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V24": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V25": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      }
+     },
+     "summary": {
+      "overall": 84,
+      "tested": 25,
+      "total": 25,
+      "coverage": 100,
+      "critical_misses": 1,
+      "critical_miss_ids": [
+       "V25"
+      ],
+      "by_category": {
+       "token": {
+        "pct": 90,
+        "tested": 5,
+        "total": 5
+       },
+       "native": {
+        "pct": 100,
+        "tested": 3,
+        "total": 3
+       },
+       "nft": {
+        "pct": 88,
+        "tested": 4,
+        "total": 4
+       },
+       "permit": {
+        "pct": 75,
+        "tested": 6,
+        "total": 6
+       },
+       "typed": {
+        "pct": 75,
+        "tested": 2,
+        "total": 2
+       },
+       "message": {
+        "pct": 100,
+        "tested": 3,
+        "total": 3
+       },
+       "contract": {
+        "pct": 50,
+        "tested": 2,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "rabby",
+     "name": "Rabby",
+     "platform": "Browser extension",
+     "version": "demo",
+     "tested_on": "2026-12-01",
+     "scores": {
+      "V01": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V02": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V03": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V04": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V05": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V06": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V07": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V08": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V09": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V10": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V11": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V12": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V13": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V14": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V15": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V16": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V17": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V18": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V19": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V20": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V21": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V22": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V23": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V24": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V25": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      }
+     },
+     "summary": {
+      "overall": 74,
+      "tested": 25,
+      "total": 25,
+      "coverage": 100,
+      "critical_misses": 3,
+      "critical_miss_ids": [
+       "V03",
+       "V14",
+       "V25"
+      ],
+      "by_category": {
+       "token": {
+        "pct": 60,
+        "tested": 5,
+        "total": 5
+       },
+       "native": {
+        "pct": 100,
+        "tested": 3,
+        "total": 3
+       },
+       "nft": {
+        "pct": 62,
+        "tested": 4,
+        "total": 4
+       },
+       "permit": {
+        "pct": 83,
+        "tested": 6,
+        "total": 6
+       },
+       "typed": {
+        "pct": 75,
+        "tested": 2,
+        "total": 2
+       },
+       "message": {
+        "pct": 83,
+        "tested": 3,
+        "total": 3
+       },
+       "contract": {
+        "pct": 50,
+        "tested": 2,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "coinbase-wallet",
+     "name": "Coinbase Wallet",
+     "platform": "Browser extension / mobile",
+     "version": "demo",
+     "tested_on": "2026-12-01",
+     "scores": {
+      "V01": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V02": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V03": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V04": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V05": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V06": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V07": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V08": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V09": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V10": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V11": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V12": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V13": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V14": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V15": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V16": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V17": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V18": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V19": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V20": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V21": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V22": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V23": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V24": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V25": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      }
+     },
+     "summary": {
+      "overall": 62,
+      "tested": 25,
+      "total": 25,
+      "coverage": 100,
+      "critical_misses": 2,
+      "critical_miss_ids": [
+       "V03",
+       "V25"
+      ],
+      "by_category": {
+       "token": {
+        "pct": 80,
+        "tested": 5,
+        "total": 5
+       },
+       "native": {
+        "pct": 100,
+        "tested": 3,
+        "total": 3
+       },
+       "nft": {
+        "pct": 62,
+        "tested": 4,
+        "total": 4
+       },
+       "permit": {
+        "pct": 50,
+        "tested": 6,
+        "total": 6
+       },
+       "typed": {
+        "pct": 75,
+        "tested": 2,
+        "total": 2
+       },
+       "message": {
+        "pct": 33,
+        "tested": 3,
+        "total": 3
+       },
+       "contract": {
+        "pct": 25,
+        "tested": 2,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "trust",
+     "name": "Trust Wallet",
+     "platform": "Browser extension / mobile",
+     "version": "demo",
+     "tested_on": "2026-12-01",
+     "scores": {
+      "V01": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V02": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V03": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V04": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V05": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V06": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V07": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V08": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V09": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V10": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V11": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V12": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V13": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V14": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V15": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V16": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V17": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V18": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V19": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V20": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V21": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V22": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V23": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V24": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V25": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      }
+     },
+     "summary": {
+      "overall": 42,
+      "tested": 25,
+      "total": 25,
+      "coverage": 100,
+      "critical_misses": 5,
+      "critical_miss_ids": [
+       "V03",
+       "V14",
+       "V15",
+       "V19",
+       "V25"
+      ],
+      "by_category": {
+       "token": {
+        "pct": 30,
+        "tested": 5,
+        "total": 5
+       },
+       "native": {
+        "pct": 100,
+        "tested": 3,
+        "total": 3
+       },
+       "nft": {
+        "pct": 62,
+        "tested": 4,
+        "total": 4
+       },
+       "permit": {
+        "pct": 33,
+        "tested": 6,
+        "total": 6
+       },
+       "typed": {
+        "pct": 0,
+        "tested": 2,
+        "total": 2
+       },
+       "message": {
+        "pct": 17,
+        "tested": 3,
+        "total": 3
+       },
+       "contract": {
+        "pct": 50,
+        "tested": 2,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "rainbow",
+     "name": "Rainbow",
+     "platform": "Mobile / browser extension",
+     "version": "demo",
+     "tested_on": "2026-12-01",
+     "scores": {
+      "V01": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V02": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V03": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V04": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V05": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V06": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V07": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V08": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V09": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V10": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V11": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V12": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V13": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V14": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V15": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V16": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V17": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V18": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V19": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V20": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V21": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V22": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V23": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V24": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V25": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      }
+     },
+     "summary": {
+      "overall": 38,
+      "tested": 25,
+      "total": 25,
+      "coverage": 100,
+      "critical_misses": 7,
+      "critical_miss_ids": [
+       "V03",
+       "V09",
+       "V14",
+       "V15",
+       "V16",
+       "V19",
+       "V25"
+      ],
+      "by_category": {
+       "token": {
+        "pct": 40,
+        "tested": 5,
+        "total": 5
+       },
+       "native": {
+        "pct": 0,
+        "tested": 3,
+        "total": 3
+       },
+       "nft": {
+        "pct": 62,
+        "tested": 4,
+        "total": 4
+       },
+       "permit": {
+        "pct": 50,
+        "tested": 6,
+        "total": 6
+       },
+       "typed": {
+        "pct": 0,
+        "tested": 2,
+        "total": 2
+       },
+       "message": {
+        "pct": 67,
+        "tested": 3,
+        "total": 3
+       },
+       "contract": {
+        "pct": 0,
+        "tested": 2,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "phantom",
+     "name": "Phantom (EVM)",
+     "platform": "Browser extension / mobile",
+     "version": "demo",
+     "tested_on": "2026-12-01",
+     "scores": {
+      "V01": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V02": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V03": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V04": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V05": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V06": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V07": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V08": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V09": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V10": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V11": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V12": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V13": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V14": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V15": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V16": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V17": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V18": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V19": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V20": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V21": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V22": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V23": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V24": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V25": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      }
+     },
+     "summary": {
+      "overall": 54,
+      "tested": 25,
+      "total": 25,
+      "coverage": 100,
+      "critical_misses": 4,
+      "critical_miss_ids": [
+       "V03",
+       "V14",
+       "V15",
+       "V19"
+      ],
+      "by_category": {
+       "token": {
+        "pct": 50,
+        "tested": 5,
+        "total": 5
+       },
+       "native": {
+        "pct": 50,
+        "tested": 3,
+        "total": 3
+       },
+       "nft": {
+        "pct": 75,
+        "tested": 4,
+        "total": 4
+       },
+       "permit": {
+        "pct": 50,
+        "tested": 6,
+        "total": 6
+       },
+       "typed": {
+        "pct": 25,
+        "tested": 2,
+        "total": 2
+       },
+       "message": {
+        "pct": 67,
+        "tested": 3,
+        "total": 3
+       },
+       "contract": {
+        "pct": 50,
+        "tested": 2,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "okx",
+     "name": "OKX Wallet",
+     "platform": "Browser extension / mobile",
+     "version": "demo",
+     "tested_on": "2026-12-01",
+     "scores": {
+      "V01": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V02": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V03": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V04": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V05": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V06": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V07": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V08": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V09": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V10": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V11": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V12": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V13": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V14": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V15": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V16": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V17": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V18": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V19": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V20": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V21": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V22": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V23": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V24": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V25": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      }
+     },
+     "summary": {
+      "overall": 68,
+      "tested": 25,
+      "total": 25,
+      "coverage": 100,
+      "critical_misses": 3,
+      "critical_miss_ids": [
+       "V15",
+       "V16",
+       "V19"
+      ],
+      "by_category": {
+       "token": {
+        "pct": 80,
+        "tested": 5,
+        "total": 5
+       },
+       "native": {
+        "pct": 67,
+        "tested": 3,
+        "total": 3
+       },
+       "nft": {
+        "pct": 88,
+        "tested": 4,
+        "total": 4
+       },
+       "permit": {
+        "pct": 50,
+        "tested": 6,
+        "total": 6
+       },
+       "typed": {
+        "pct": 50,
+        "tested": 2,
+        "total": 2
+       },
+       "message": {
+        "pct": 67,
+        "tested": 3,
+        "total": 3
+       },
+       "contract": {
+        "pct": 75,
+        "tested": 2,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "brave",
+     "name": "Brave Wallet",
+     "platform": "Built into browser",
+     "version": "demo",
+     "tested_on": "2026-12-01",
+     "scores": {
+      "V01": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V02": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V03": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V04": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V05": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V06": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V07": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V08": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V09": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V10": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V11": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V12": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V13": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V14": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V15": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V16": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V17": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V18": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V19": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V20": {
+       "score": 1,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V21": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V22": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V23": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V24": {
+       "score": 2,
+       "evidence": "demo",
+       "note": ""
+      },
+      "V25": {
+       "score": 0,
+       "evidence": "demo",
+       "note": ""
+      }
+     },
+     "summary": {
+      "overall": 46,
+      "tested": 25,
+      "total": 25,
+      "coverage": 100,
+      "critical_misses": 5,
+      "critical_miss_ids": [
+       "V09",
+       "V14",
+       "V15",
+       "V19",
+       "V25"
+      ],
+      "by_category": {
+       "token": {
+        "pct": 50,
+        "tested": 5,
+        "total": 5
+       },
+       "native": {
+        "pct": 50,
+        "tested": 3,
+        "total": 3
+       },
+       "nft": {
+        "pct": 38,
+        "tested": 4,
+        "total": 4
+       },
+       "permit": {
+        "pct": 25,
+        "tested": 6,
+        "total": 6
+       },
+       "typed": {
+        "pct": 25,
+        "tested": 2,
+        "total": 2
+       },
+       "message": {
+        "pct": 100,
+        "tested": 3,
+        "total": 3
+       },
+       "contract": {
+        "pct": 50,
+        "tested": 2,
+        "total": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "vector_count": 25,
+ "months": [
+  {
+   "month": "2026-12",
+   "wallets": [
+    {
+     "id": "metamask",
+     "name": "MetaMask",
+     "platform": "Browser extension / mobile",
+     "version": null,
+     "tested_on": null,
+     "scores": {},
+     "summary": {
+      "overall": null,
+      "tested": 0,
+      "total": 25,
+      "coverage": 0,
+      "critical_misses": 0,
+      "critical_miss_ids": [],
+      "by_category": {
+       "token": {
+        "pct": null,
+        "tested": 0,
+        "total": 5
+       },
+       "native": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "nft": {
+        "pct": null,
+        "tested": 0,
+        "total": 4
+       },
+       "permit": {
+        "pct": null,
+        "tested": 0,
+        "total": 6
+       },
+       "typed": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       },
+       "message": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "contract": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "rabby",
+     "name": "Rabby",
+     "platform": "Browser extension",
+     "version": null,
+     "tested_on": null,
+     "scores": {},
+     "summary": {
+      "overall": null,
+      "tested": 0,
+      "total": 25,
+      "coverage": 0,
+      "critical_misses": 0,
+      "critical_miss_ids": [],
+      "by_category": {
+       "token": {
+        "pct": null,
+        "tested": 0,
+        "total": 5
+       },
+       "native": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "nft": {
+        "pct": null,
+        "tested": 0,
+        "total": 4
+       },
+       "permit": {
+        "pct": null,
+        "tested": 0,
+        "total": 6
+       },
+       "typed": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       },
+       "message": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "contract": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "coinbase-wallet",
+     "name": "Coinbase Wallet",
+     "platform": "Browser extension / mobile",
+     "version": null,
+     "tested_on": null,
+     "scores": {},
+     "summary": {
+      "overall": null,
+      "tested": 0,
+      "total": 25,
+      "coverage": 0,
+      "critical_misses": 0,
+      "critical_miss_ids": [],
+      "by_category": {
+       "token": {
+        "pct": null,
+        "tested": 0,
+        "total": 5
+       },
+       "native": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "nft": {
+        "pct": null,
+        "tested": 0,
+        "total": 4
+       },
+       "permit": {
+        "pct": null,
+        "tested": 0,
+        "total": 6
+       },
+       "typed": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       },
+       "message": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "contract": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "trust",
+     "name": "Trust Wallet",
+     "platform": "Browser extension / mobile",
+     "version": null,
+     "tested_on": null,
+     "scores": {},
+     "summary": {
+      "overall": null,
+      "tested": 0,
+      "total": 25,
+      "coverage": 0,
+      "critical_misses": 0,
+      "critical_miss_ids": [],
+      "by_category": {
+       "token": {
+        "pct": null,
+        "tested": 0,
+        "total": 5
+       },
+       "native": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "nft": {
+        "pct": null,
+        "tested": 0,
+        "total": 4
+       },
+       "permit": {
+        "pct": null,
+        "tested": 0,
+        "total": 6
+       },
+       "typed": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       },
+       "message": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "contract": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "rainbow",
+     "name": "Rainbow",
+     "platform": "Mobile / browser extension",
+     "version": null,
+     "tested_on": null,
+     "scores": {},
+     "summary": {
+      "overall": null,
+      "tested": 0,
+      "total": 25,
+      "coverage": 0,
+      "critical_misses": 0,
+      "critical_miss_ids": [],
+      "by_category": {
+       "token": {
+        "pct": null,
+        "tested": 0,
+        "total": 5
+       },
+       "native": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "nft": {
+        "pct": null,
+        "tested": 0,
+        "total": 4
+       },
+       "permit": {
+        "pct": null,
+        "tested": 0,
+        "total": 6
+       },
+       "typed": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       },
+       "message": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "contract": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "phantom",
+     "name": "Phantom (EVM)",
+     "platform": "Browser extension / mobile",
+     "version": null,
+     "tested_on": null,
+     "scores": {},
+     "summary": {
+      "overall": null,
+      "tested": 0,
+      "total": 25,
+      "coverage": 0,
+      "critical_misses": 0,
+      "critical_miss_ids": [],
+      "by_category": {
+       "token": {
+        "pct": null,
+        "tested": 0,
+        "total": 5
+       },
+       "native": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "nft": {
+        "pct": null,
+        "tested": 0,
+        "total": 4
+       },
+       "permit": {
+        "pct": null,
+        "tested": 0,
+        "total": 6
+       },
+       "typed": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       },
+       "message": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "contract": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "okx",
+     "name": "OKX Wallet",
+     "platform": "Browser extension / mobile",
+     "version": null,
+     "tested_on": null,
+     "scores": {},
+     "summary": {
+      "overall": null,
+      "tested": 0,
+      "total": 25,
+      "coverage": 0,
+      "critical_misses": 0,
+      "critical_miss_ids": [],
+      "by_category": {
+       "token": {
+        "pct": null,
+        "tested": 0,
+        "total": 5
+       },
+       "native": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "nft": {
+        "pct": null,
+        "tested": 0,
+        "total": 4
+       },
+       "permit": {
+        "pct": null,
+        "tested": 0,
+        "total": 6
+       },
+       "typed": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       },
+       "message": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "contract": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "brave",
+     "name": "Brave Wallet",
+     "platform": "Built into browser",
+     "version": null,
+     "tested_on": null,
+     "scores": {},
+     "summary": {
+      "overall": null,
+      "tested": 0,
+      "total": 25,
+      "coverage": 0,
+      "critical_misses": 0,
+      "critical_miss_ids": [],
+      "by_category": {
+       "token": {
+        "pct": null,
+        "tested": 0,
+        "total": 5
+       },
+       "native": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "nft": {
+        "pct": null,
+        "tested": 0,
+        "total": 4
+       },
+       "permit": {
+        "pct": null,
+        "tested": 0,
+        "total": 6
+       },
+       "typed": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       },
+       "message": {
+        "pct": null,
+        "tested": 0,
+        "total": 3
+       },
+       "contract": {
+        "pct": null,
+        "tested": 0,
+        "total": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

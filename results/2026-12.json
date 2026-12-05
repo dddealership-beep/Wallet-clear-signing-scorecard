@@ -1,0 +1,69 @@
+{
+  "month": "2026-12",
+  "wallets": [
+    {
+      "id": "metamask",
+      "name": "MetaMask",
+      "platform": "Browser extension / mobile",
+      "version": null,
+      "tested_on": null,
+      "scores": {}
+    },
+    {
+      "id": "rabby",
+      "name": "Rabby",
+      "platform": "Browser extension",
+      "version": null,
+      "tested_on": null,
+      "scores": {}
+    },
+    {
+      "id": "coinbase-wallet",
+      "name": "Coinbase Wallet",
+      "platform": "Browser extension / mobile",
+      "version": null,
+      "tested_on": null,
+      "scores": {}
+    },
+    {
+      "id": "trust",
+      "name": "Trust Wallet",
+      "platform": "Browser extension / mobile",
+      "version": null,
+      "tested_on": null,
+      "scores": {}
+    },
+    {
+      "id": "rainbow",
+      "name": "Rainbow",
+      "platform": "Mobile / browser extension",
+      "version": null,
+      "tested_on": null,
+      "scores": {}
+    },
+    {
+      "id": "phantom",
+      "name": "Phantom (EVM)",
+      "platform": "Browser extension / mobile",
+      "version": null,
+      "tested_on": null,
+      "scores": {}
+    },
+    {
+      "id": "okx",
+      "name": "OKX Wallet",
+      "platform": "Browser extension / mobile",
+      "version": null,
+      "tested_on": null,
+      "scores": {}
+    },
+    {
+      "id": "brave",
+      "name": "Brave Wallet",
+      "platform": "Built into browser",
+      "version": null,
+      "tested_on": null,
+      "scores": {}
+    }
+  ]
+}

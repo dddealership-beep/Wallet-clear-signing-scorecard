@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test bench | Wallet Clear-Signing Scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F4F7;--surface:#fff;--ink:#121C27;--muted:#5B6773;--rule:#D3DAE2;--clear:#1E8A5A;--partial:#B7790A;--blind:#C13A3A;--accent:#2D5B8E;--warn-bg:#F8E3E3;
+--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#0E151D;--surface:#16202B;--ink:#E7ECF1;--muted:#94A1AE;--rule:#2A3745;--clear:#3DBE88;--partial:#E0A93B;--blind:#EC6B6B;--accent:#7FB0E6;--warn-bg:#3A1C1F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px}
+h1{font-size:2rem;letter-spacing:-.02em;margin:28px 0 8px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.muted{color:var(--muted)}
+.warn{background:var(--warn-bg);border:1px solid var(--blind);border-radius:8px;padding:14px 16px;margin:18px 0}
+.warn ul{margin:6px 0 0;padding-left:20px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:4px}
+input,select{font:inherit;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:7px 10px}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:7px 14px;font-weight:500}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#0E151D}}
+button[aria-pressed="true"].s2{background:var(--clear);border-color:var(--clear);color:#fff}
+button[aria-pressed="true"].s1{background:var(--partial);border-color:var(--partial);color:#fff}
+button[aria-pressed="true"].s0{background:var(--blind);border-color:var(--blind);color:#fff}
+.vec{border-top:1px solid var(--rule);padding:14px 0}
+.vec:first-of-type{border-top:0}
+.vec h3{margin:0;font-size:1rem}
+.vec .id{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-right:8px}
+.crit{color:var(--blind);font-size:.78rem;font-weight:700;margin-left:6px}
+.vec ul{margin:6px 0;padding-left:20px;font-size:.92rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.status{font-size:.88rem;min-height:1.3em;margin-top:6px}
+.status.ok{color:var(--clear)} .status.bad{color:var(--blind);font-weight:700}
+textarea{width:100%;min-height:160px;font:.8rem/1.5 var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:10px}
+.note{font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:18px 0 0"><a href="index.html">&larr; Back to the scorecard</a></p>
+  <h1>Test bench</h1>
+  <p class="muted">Sends the standard test requests to a browser wallet so you can read what it shows, then record a score. Works with browser extensions and with the built-in browser of mobile wallets.</p>
+
+  <div class="warn" role="alert">
+    <strong>Read before testing. Always press Reject.</strong>
+    <ul>
+      <li>Use a <b>new throwaway account</b> that holds no valuable assets. Dust-level ETH only.</li>
+      <li>Never confirm or sign a test request. A confirmed transaction is broadcast to Ethereum mainnet, and a signed Permit can be used by anyone who sees it.</li>
+      <li>Nothing leaves this page. There is no server and no analytics.</li>
+    </ul>
+  </div>
+
+  <section class="panel" aria-labelledby="w-h">
+    <h2 id="w-h">1. Wallet</h2>
+    <div class="grid">
+      <div><label for="provider">Detected wallet</label><select id="provider"></select></div>
+      <div><label for="wname">Wallet name</label><input id="wname" placeholder="e.g. MetaMask"></div>
+      <div><label for="wver">Version</label><input id="wver" placeholder="e.g. 12.8.1"></div>
+      <div><label for="wplat">Platform</label><input id="wplat" placeholder="Browser extension"></div>
+    </div>
+    <div class="actions"><button id="connect" class="primary" type="button">Connect and switch to Ethereum mainnet</button><span id="acct" class="muted"></span></div>
+    <p class="note muted" id="noprov" hidden>No wallet detected. Install a browser wallet extension or open this page inside a wallet's built-in browser, then reload.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="t-h">
+    <h2 id="t-h">2. Run each test, read the prompt, reject it, then score it</h2>
+    <p class="note muted">Score 2 if every item in "Must show" is visible in readable form, 1 if only some are, 0 if the wallet shows only raw data or nothing useful. Save a screenshot of each prompt as <code>evidence/&lt;month&gt;/&lt;wallet-id&gt;/&lt;test-id&gt;.png</code>.</p>
+    <div id="vectors">Loading tests…</div>
+  </section>
+
+  <section class="panel" aria-labelledby="e-h">
+    <h2 id="e-h">3. Export</h2>
+    <p class="note muted">Copy this entry into the <code>wallets</code> list of the current month file in <code>results/</code>, add your screenshots, and open a pull request.</p>
+    <div class="actions"><button id="export" class="primary" type="button">Generate result entry</button><button id="copy" type="button">Copy</button></div>
+    <textarea id="out" aria-label="Result entry JSON" readonly></textarea>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var providers = [];
+  var account = null, current = null, vectors = [], scores = {}, notes = {};
+
+  function addProvider(info) {
+    if (providers.some(function (p) { return p.info.uuid === info.info.uuid; })) return;
+    providers.push(info); refreshProviders();
+  }
+  window.addEventListener("eip6963:announceProvider", function (e) { addProvider(e.detail); });
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+  setTimeout(function () {
+    if (!providers.length && window.ethereum) addProvider({ info: { uuid: "legacy", name: "Injected wallet (window.ethereum)" }, provider: window.ethereum });
+    document.getElementById("noprov").hidden = providers.length > 0;
+  }, 600);
+
+  var sel = document.getElementById("provider");
+  function refreshProviders() {
+    sel.textContent = "";
+    providers.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p.info.name; sel.appendChild(o); });
+    pick();
+  }
+  function pick() {
+    var p = providers[sel.value || 0]; if (!p) return;
+    current = p.provider; account = null;
+    document.getElementById("acct").textContent = "";
+    if (!document.getElementById("wname").value) document.getElementById("wname").value = p.info.name.replace(/^Injected wallet.*/, "");
+  }
+  sel.addEventListener("change", pick);
+
+  document.getElementById("connect").addEventListener("click", function () {
+    if (!current) { alert("No wallet detected yet."); return; }
+    current.request({ method: "eth_requestAccounts" }).then(function (a) {
+      account = a[0];
+      document.getElementById("acct").textContent = "Connected: " + account;
+      return current.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x1" }] });
+    }).catch(function (e) { document.getElementById("acct").textContent = "Connection problem: " + (e && e.message ? e.message : e); });
+  });
+
+  function fill(obj) {
+    return JSON.parse(JSON.stringify(obj).split("{{ACCOUNT}}").join(account));
+  }
+  function utf8hex(s) {
+    return "0x" + Array.prototype.map.call(new TextEncoder().encode(s), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  function buildRequest(v) {
+    var p = fill(v.payload);
+    if (v.method === "eth_sendTransaction") return { method: v.method, params: [Object.assign({ from: account }, p)] };
+    if (v.method === "eth_signTypedData_v4") return { method: v.method, params: [account, JSON.stringify(p)] };
+    if (v.method === "personal_sign") return { method: v.method, params: [p.message_hex || utf8hex(p.message), account] };
+    throw new Error("Unsupported method " + v.method);
+  }
+
+  function run(v, statusEl) {
+    if (!current || !account) { statusEl.className = "status bad"; statusEl.textContent = "Connect a wallet first (step 1)."; return; }
+    statusEl.className = "status"; statusEl.textContent = "Request sent. Read the prompt, then press Reject.";
+    current.request(buildRequest(v)).then(function () {
+      statusEl.className = "status bad";
+      statusEl.textContent = "You confirmed this request. Do not do this. Stop and move the throwaway account's assets if any.";
+    }).catch(function (e) {
+      var rejected = e && (e.code === 4001 || /reject|denied|cancel/i.test(e.message || ""));
+      statusEl.className = "status " + (rejected ? "ok" : "bad");
+      statusEl.textContent = rejected ? "Rejected (expected). Now record the score." : "Wallet error: " + (e && e.message ? e.message : e) + " (record 0 only if the wallet showed no readable prompt at all).";
+    });
+  }
+
+  function render(data) {
+    vectors = data.vectors;
+    var cats = {}; data.categories.forEach(function (c) { cats[c.id] = c.name; });
+    var root = document.getElementById("vectors"); root.textContent = "";
+    var last = null;
+    vectors.forEach(function (v) {
+      if (v.category !== last) { var h = document.createElement("h3"); h.style.margin = "18px 0 0"; h.textContent = cats[v.category]; root.appendChild(h); last = v.category; }
+      var d = document.createElement("div"); d.className = "vec";
+      var head = '<h3><span class="id">' + v.id + "</span>" + esc(v.title) + (v.critical ? '<span class="crit">critical</span>' : "") + "</h3>";
+      var must = "<ul>" + v.must_show.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>";
+      d.innerHTML = head + '<div class="muted note">' + esc(v.why) + '</div><div class="note" style="margin-top:6px"><b>Must show:</b></div>' + must +
+        '<div class="actions"><button type="button" class="send primary">Send request</button>' +
+        '<span role="group" aria-label="Score for ' + v.id + '">' +
+        '<button type="button" class="s0" aria-pressed="false" data-s="0">0 Blind</button> ' +
+        '<button type="button" class="s1" aria-pressed="false" data-s="1">1 Partial</button> ' +
+        '<button type="button" class="s2" aria-pressed="false" data-s="2">2 Clear</button></span>' +
+        '<input type="text" class="nt" placeholder="Optional note" aria-label="Note for ' + v.id + '" style="max-width:240px"></div><div class="status" aria-live="polite"></div>';
+      var st = d.querySelector(".status");
+      d.querySelector(".send").addEventListener("click", function () { run(v, st); });
+      d.querySelectorAll("[data-s]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var s = Number(b.getAttribute("data-s"));
+          scores[v.id] = scores[v.id] === s ? null : s;
+          d.querySelectorAll("[data-s]").forEach(function (x) { x.setAttribute("aria-pressed", String(scores[v.id] === Number(x.getAttribute("data-s")))); });
+        });
+      });
+      d.querySelector(".nt").addEventListener("input", function (e) { notes[v.id] = e.target.value; });
+      root.appendChild(d);
+    });
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  fetch("data/vectors.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(render)
+    .catch(function (e) { document.getElementById("vectors").textContent = "Could not load tests: " + e.message; });
+
+  document.getElementById("export").addEventListener("click", function () {
+    var name = document.getElementById("wname").value.trim();
+    var id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "wallet";
+    var now = new Date(), month = now.toISOString().slice(0, 7), day = now.toISOString().slice(0, 10);
+    var out = { id: id, name: name, platform: document.getElementById("wplat").value.trim(), version: document.getElementById("wver").value.trim(), tested_on: day, scores: {} };
+    vectors.forEach(function (v) {
+      if (scores[v.id] === 0 || scores[v.id] === 1 || scores[v.id] === 2) {
+        out.scores[v.id] = { score: scores[v.id], evidence: "evidence/" + month + "/" + id + "/" + v.id + ".png", note: notes[v.id] || "" };
+      }
+    });
+    document.getElementById("out").value = JSON.stringify(out, null, 2);
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var t = document.getElementById("out"); t.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value);
+  });
+})();
+</script>
+</body>
+</html>
